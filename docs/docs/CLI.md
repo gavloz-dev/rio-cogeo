@@ -52,6 +52,24 @@ $ rio cogeo create --help
     --help                            Show this message and exit.
 ```
 
+#### Choosing an output driver
+
+By default, `rio cogeo create` writes the output with GDAL's [GeoTIFF
+(GTiff) driver](https://gdal.org/en/stable/drivers/raster/gtiff.html#creation-options)
+and copies the overviews prepared by rio-cogeo. The output is already a
+Cloud Optimized GeoTIFF; you do not need to add `--use-cog-driver` to make it one.
+
+With `--use-cog-driver`, rio-cogeo still prepares the raster, but writes
+the final file with GDAL's [COG driver](https://gdal.org/en/stable/drivers/raster/cog.html#creation-options)
+(requires GDAL 3.1 or later). Check the creation options for the driver you
+select: the same `--co` option may not be supported by both drivers.
+
+For example, for a multiband input, `--co INTERLEAVE=BAND` works with the
+default GTiff driver. To use it with `--use-cog-driver`, Rasterio must be
+running with GDAL 3.11 or later; earlier versions of the COG driver write
+pixel-interleaved output. Both outputs may report `GTiff` when read back,
+so use `rio cogeo validate` to check the file's cloud-optimized layout.
+
 ### Validate
 
 ```
